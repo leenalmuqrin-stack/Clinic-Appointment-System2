@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment System</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .queue-number {
+            font-size: 45px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="loginPage">
+        <h2>تسجيل الدخول</h2>
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+            <input type="password" id="password" placeholder="كلمة المرور" required>
+            <button class="btn" type="submit">دخول</button>
+        </form>
+    </div>
+
+    <div class="card" id="infoPage" style="display:none;">
+        <h2>أدخل بياناتك</h2>
+
+        <input type="text" id="patientName" placeholder="اسمك" required>
+
+        <select id="doctorSelect">
+            <option value="">اختر الدكتور</option>
+            <option value="D.Amal Ahmed">1. D.Amal Ahmed</option>
+            <option value="D.Osama Ali">2. D.Osama Ali</option>
+            <option value="D.Danh Salm">3. D.Danh Salm</option>
+        </select>
+
+        <button class="btn" onclick="goToQueue()">التالي</button>
+    </div>
+
+    <div class="card" id="queuePage" style="display:none;">
+        <h2>تفاصيل حجزك</h2>
+
+        <p id="showName"></p>
+        <p id="showDoctor"></p>
+
+        <p>رقمك في الطابور:</p>
+        <p class="queue-number" id="queueNum"></p>
+
+        <button class="btn" onclick="location.reload()" style="background:#6c757d;">خروج</button>
+    </div>
+
+    <script>
+        const loginPage = document.getElementById("loginPage");
+        const infoPage = document.getElementById("infoPage");
+        const queuePage = document.getElementById("queuePage");
+
+        document.getElementById("loginForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            loginPage.style.display = "none";
+            infoPage.style.display = "block";
+        });
+
+        function goToQueue() {
+            const name = document.getElementById("patientName").value.trim();
+            const doctor = document.getElementById("doctorSelect").value;
+
+            if (name === "" || doctor === "") {
+                alert("الرجاء إدخال الاسم واختيار الدكتور");
+                return;
+            }
+
+            infoPage.style.display = "none";
+            queuePage.style.display = "block";
+
+            document.getElementById("showName").textContent = "الاسم: " + name;
+            document.getElementById("showDoctor").textContent = "الدكتور: " + doctor;
+
+            const queue = Math.floor(Math.random() * 50) + 1;
+            document.getElementById("queueNum").textContent = queue;
+        }
+    </script>
+
+</body>
+</html>
